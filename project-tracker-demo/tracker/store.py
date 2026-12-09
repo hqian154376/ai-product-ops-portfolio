@@ -43,6 +43,10 @@ class Store:
                     PRIMARY KEY(project_id, environment, pipeline_id));
                 CREATE TABLE IF NOT EXISTS outbox (
                     project_id TEXT PRIMARY KEY REFERENCES project(id), revision INTEGER NOT NULL, error TEXT NOT NULL);
+                CREATE TABLE IF NOT EXISTS release_requirement (
+                    project_id TEXT, environment TEXT, pipeline_id TEXT, requirement_id TEXT,
+                    PRIMARY KEY(project_id,environment,pipeline_id,requirement_id),
+                    FOREIGN KEY(project_id,environment,pipeline_id) REFERENCES receipt(project_id,environment,pipeline_id));
             """)
         with self.connection(write=True) as db:
             if not db.execute("SELECT 1 FROM project LIMIT 1").fetchone():
@@ -166,12 +170,33 @@ class Store:
         identity = (event.project_id, event.environment, event.pipeline_id)
         with self.connection(write=True) as db:
             self.require_project(db, event.project_id)
+            links = sorted(set(event.requirement_ids))
+            for ident in links:
+                try:
+                    row = db.execute(
+                        "SELECT payload FROM delivery_entity WHERE kind='requirements' AND id=?",
+                        (ident,),
+                    ).fetchone()
+                except sqlite3.OperationalError:
+                    row = None
+                if not row or json.loads(row[0])["p"] != event.project_id:
+                    raise Conflict("回执关联的需求不存在或不属于该项目。")
             old = db.execute(
                 "SELECT version,result,released_at FROM receipt WHERE project_id=? AND environment=? AND pipeline_id=?",
                 identity,
             ).fetchone()
             if old:
-                if tuple(old) != (event.version, event.result, at):
+                previous_links = sorted(
+                    r[0]
+                    for r in db.execute(
+                        "SELECT requirement_id FROM release_requirement WHERE project_id=? AND environment=? AND pipeline_id=?",
+                        identity,
+                    )
+                )
+                if (
+                    tuple(old) != (event.version, event.result, at)
+                    or links != previous_links
+                ):
                     raise Conflict(
                         "流水线标识已处理，但回执内容不同。新执行请使用新的流水线标识。"
                     )
@@ -180,6 +205,10 @@ class Store:
             db.execute(
                 "INSERT INTO receipt VALUES (?,?,?,?,?,?)",
                 (*identity, event.version, event.result, at),
+            )
+            db.executemany(
+                "INSERT INTO release_requirement VALUES (?,?,?,?)",
+                [(*identity, ident) for ident in links],
             )
             if (
                 event.environment == "production"
@@ -190,6 +219,23 @@ class Store:
                     """INSERT INTO outbox VALUES (?,1,'') ON CONFLICT(project_id)
                               DO UPDATE SET revision=revision+1, error=''""",
                     (event.project_id,),
+                )
+            # The workspace is optional for standalone Store consumers. When present,
+            # persist its audit and revision in the same transaction as the receipt.
+            if db.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='delivery_meta'"
+            ).fetchone():
+                db.execute(
+                    "INSERT INTO delivery_audit(at,text,actor,before_json,after_json) VALUES (?,?,?,'null',?)",
+                    (
+                        datetime.now(timezone.utc).isoformat(),
+                        f"{event.project_id} · {event.environment} 发布 {event.version}：{event.result}",
+                        "CI/CD 回执",
+                        json.dumps(event.model_dump(mode="json"), ensure_ascii=False),
+                    ),
+                )
+                db.execute(
+                    "UPDATE delivery_meta SET value=CAST(value AS INTEGER)+1 WHERE key='revision'"
                 )
         return True
 

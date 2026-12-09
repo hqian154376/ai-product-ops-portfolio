@@ -1,0 +1,383 @@
+{
+  "projects": [],
+  "requirements": [
+    {
+      "id": "R-101",
+      "p": "P-101",
+      "name": "用户取消预约",
+      "owner": "周宁",
+      "reviewer": "周经理",
+      "priority": "P0",
+      "plan": "2026-12-09",
+      "forecast": "2026-12-10",
+      "ddl": "2026-12-11",
+      "status": "进行中",
+      "committed": true,
+      "deps": [],
+      "standard": "预约可取消，名额正确释放，重复点击不会重复退款。",
+      "tasks": [
+        {
+          "name": "取消规则与设计确认",
+          "owner": "林可",
+          "date": "2026-12-06",
+          "done": true,
+          "id": "R-101-T1"
+        },
+        {
+          "name": "取消接口与幂等",
+          "owner": "周宁",
+          "date": "2026-12-09",
+          "done": true,
+          "id": "R-101-T2"
+        },
+        {
+          "name": "前端入口及联调",
+          "owner": "许言",
+          "date": "2026-12-10",
+          "done": false,
+          "id": "R-101-T3"
+        }
+      ]
+    },
+    {
+      "id": "R-102",
+      "p": "P-101",
+      "name": "节假日预约规则",
+      "owner": "许言",
+      "reviewer": "周经理",
+      "priority": "P0",
+      "plan": "2026-12-10",
+      "forecast": "2026-12-14",
+      "ddl": "2026-12-12",
+      "status": "进行中",
+      "committed": true,
+      "deps": [
+        "R-101"
+      ],
+      "standard": "节假日不可预约，跨时区日期边界一致，规则测试通过。",
+      "tasks": [
+        {
+          "name": "节假日数据接口",
+          "owner": "周宁",
+          "date": "2026-12-10",
+          "done": false,
+          "id": "R-102-T1"
+        },
+        {
+          "name": "页面状态与错误提示",
+          "owner": "许言",
+          "date": "2026-12-11",
+          "done": true,
+          "id": "R-102-T2"
+        },
+        {
+          "name": "边界场景验证",
+          "owner": "温禾",
+          "date": "2026-12-14",
+          "done": false,
+          "id": "R-102-T3"
+        }
+      ]
+    },
+    {
+      "id": "R-103",
+      "p": "P-101",
+      "name": "预约记录导出",
+      "owner": "周宁",
+      "reviewer": "周经理",
+      "priority": "P1",
+      "plan": "2026-12-08",
+      "forecast": "2026-12-08",
+      "ddl": "2026-12-10",
+      "status": "待验收",
+      "committed": true,
+      "deps": [],
+      "standard": "导出字段、筛选结果与权限校验符合约定，抽样记录一致。",
+      "tasks": [
+        {
+          "name": "导出接口及权限",
+          "owner": "周宁",
+          "date": "2026-12-07",
+          "done": true,
+          "id": "R-103-T1"
+        },
+        {
+          "name": "字段与数据抽样",
+          "owner": "温禾",
+          "date": "2026-12-08",
+          "done": true,
+          "id": "R-103-T2"
+        }
+      ]
+    },
+    {
+      "id": "R-104",
+      "p": "P-101",
+      "name": "预约提醒模板",
+      "owner": "林可",
+      "reviewer": "周经理",
+      "priority": "P1",
+      "plan": "2026-12-06",
+      "forecast": "2026-12-06",
+      "ddl": "2026-12-08",
+      "status": "已验收",
+      "committed": true,
+      "deps": [],
+      "standard": "模板变量正确，发送场景核对通过。",
+      "tasks": [
+        {
+          "name": "模板配置",
+          "owner": "林可",
+          "date": "2026-12-05",
+          "done": true,
+          "id": "R-104-T1"
+        },
+        {
+          "name": "模板验收",
+          "owner": "温禾",
+          "date": "2026-12-06",
+          "done": true,
+          "id": "R-104-T2"
+        }
+      ]
+    },
+    {
+      "id": "R-105",
+      "p": "P-101",
+      "name": "候补排队机制",
+      "owner": "陈澄",
+      "reviewer": "周经理",
+      "priority": "P2",
+      "plan": "2026-12-20",
+      "forecast": "2026-12-20",
+      "ddl": "2026-12-24",
+      "status": "待评审",
+      "committed": false,
+      "deps": [],
+      "standard": "本期不承诺，需明确候补转正的触发规则。",
+      "tasks": []
+    },
+    {
+      "id": "R-201",
+      "p": "P-102",
+      "name": "工单自动分类",
+      "owner": "周宁",
+      "reviewer": "林可",
+      "priority": "P0",
+      "plan": "2026-12-12",
+      "forecast": "2026-12-13",
+      "ddl": "2026-12-14",
+      "status": "进行中",
+      "committed": true,
+      "deps": [],
+      "standard": "约定测试集完成分类验证，低置信结果转人工。",
+      "tasks": [
+        {
+          "name": "分类接口接入",
+          "owner": "周宁",
+          "date": "2026-12-10",
+          "done": false,
+          "id": "R-201-T1"
+        },
+        {
+          "name": "测试集与人工复核",
+          "owner": "温禾",
+          "date": "2026-12-13",
+          "done": false,
+          "id": "R-201-T2"
+        }
+      ]
+    },
+    {
+      "id": "R-202",
+      "p": "P-102",
+      "name": "客服人工兜底",
+      "owner": "林可",
+      "reviewer": "陈澄",
+      "priority": "P0",
+      "plan": "2026-12-09",
+      "forecast": "2026-12-09",
+      "ddl": "2026-12-12",
+      "status": "已验收",
+      "committed": true,
+      "deps": [],
+      "standard": "人工接管入口及转派信息可用。",
+      "tasks": [
+        {
+          "name": "接管流程",
+          "owner": "林可",
+          "date": "2026-12-08",
+          "done": true,
+          "id": "R-202-T1"
+        }
+      ]
+    },
+    {
+      "id": "R-301",
+      "p": "P-103",
+      "name": "票据批量归档",
+      "owner": "陈澄",
+      "reviewer": "林可",
+      "priority": "P1",
+      "plan": "2026-12-15",
+      "forecast": "2026-12-16",
+      "ddl": "2026-12-18",
+      "status": "进行中",
+      "committed": true,
+      "deps": [],
+      "standard": "样例票据可批量入库，重复票据有提示。",
+      "tasks": [
+        {
+          "name": "归档规则",
+          "owner": "陈澄",
+          "date": "2026-12-09",
+          "done": true,
+          "id": "R-301-T1"
+        },
+        {
+          "name": "批量导入与核对",
+          "owner": "许言",
+          "date": "2026-12-16",
+          "done": false,
+          "id": "R-301-T2"
+        }
+      ]
+    },
+    {
+      "id": "R-401",
+      "p": "P-104",
+      "name": "订阅通知策略",
+      "owner": "林可",
+      "reviewer": "周经理",
+      "priority": "P1",
+      "plan": "2026-12-18",
+      "forecast": "2026-12-18",
+      "ddl": "2026-12-20",
+      "status": "待评审",
+      "committed": false,
+      "deps": [],
+      "standard": "通知频率、退订与失败重试规则经评审确认。",
+      "tasks": []
+    },
+    {
+      "id": "R-501",
+      "p": "P-105",
+      "name": "素材借阅登记",
+      "owner": "陈澄",
+      "reviewer": "周经理",
+      "priority": "P1",
+      "plan": "2026-12-07",
+      "forecast": "2026-12-07",
+      "ddl": "2026-12-09",
+      "status": "已验收",
+      "committed": true,
+      "deps": [],
+      "standard": "借阅、归还与库存变动记录一致。",
+      "tasks": [
+        {
+          "id": "R-501-T1",
+          "name": "借还链路核对",
+          "owner": "温禾",
+          "date": "2026-12-07",
+          "done": true
+        }
+      ]
+    },
+    {
+      "id": "R-601",
+      "p": "P-106",
+      "name": "跨周换班规则",
+      "owner": "许言",
+      "reviewer": "周经理",
+      "priority": "P1",
+      "plan": "2026-12-15",
+      "forecast": "2026-12-16",
+      "ddl": "2026-12-18",
+      "status": "进行中",
+      "committed": true,
+      "deps": [],
+      "standard": "跨周换班后排班无重复，冲突有明确提示。",
+      "tasks": [
+        {
+          "id": "R-601-T1",
+          "name": "换班规则确认",
+          "owner": "林可",
+          "date": "2026-12-09",
+          "done": true
+        },
+        {
+          "id": "R-601-T2",
+          "name": "跨周场景联调",
+          "owner": "许言",
+          "date": "2026-12-16",
+          "done": false
+        }
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "id": "I-01",
+      "type": "问题",
+      "req": "R-102",
+      "name": "节假日接口尚未就绪",
+      "owner": "周宁",
+      "due": "2026-12-07",
+      "severity": "高",
+      "status": "处理中",
+      "impact": "规则联调无法按原计划启动",
+      "action": "确认数据字段并提供可调用接口",
+      "actionDone": false
+    },
+    {
+      "id": "I-02",
+      "type": "风险",
+      "req": "R-201",
+      "name": "同一接口负责人跨项目交付重叠",
+      "owner": "何倩",
+      "due": "2026-12-09",
+      "severity": "中",
+      "status": "处理中",
+      "impact": "预约系统与工单项目可能争用后端资源",
+      "action": "与两位项目负责人确认本周优先顺序",
+      "actionDone": false
+    }
+  ],
+  "milestones": [
+    {
+      "id": "M-01",
+      "p": "P-101",
+      "name": "预约核心流程可验收",
+      "date": "2026-12-12",
+      "reqs": [
+        "R-101",
+        "R-102",
+        "R-103"
+      ],
+      "confirmed": false
+    },
+    {
+      "id": "M-02",
+      "p": "P-102",
+      "name": "客服试点可用",
+      "date": "2026-12-16",
+      "reqs": [
+        "R-201",
+        "R-202"
+      ],
+      "confirmed": false
+    }
+  ],
+  "changes": [
+    {
+      "id": "CR-01",
+      "req": "R-102",
+      "field": "ddl",
+      "value": "2026-12-15",
+      "reason": "节假日接口延期，请求调整本期交付承诺。",
+      "status": "待确认",
+      "by": "许言"
+    }
+  ],
+  "logs": []
+}

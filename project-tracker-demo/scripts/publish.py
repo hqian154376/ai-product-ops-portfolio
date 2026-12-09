@@ -25,6 +25,12 @@ def main():
     parser.add_argument("--result", choices=["success", "failed"], default="success")
     parser.add_argument("--pipeline-id", default=None)
     parser.add_argument(
+        "--requirements",
+        nargs="*",
+        default=[],
+        help="本次发布实际包含的需求编号，以空格分隔",
+    )
+    parser.add_argument(
         "--released-at", help="带时区的 ISO 8601 时间；重投同一回执时保持一致"
     )
     args = parser.parse_args()
@@ -38,6 +44,7 @@ def main():
         "environment": args.environment,
         "version": args.version,
         "result": outcome,
+        "requirement_ids": args.requirements,
         "pipeline_id": args.pipeline_id or "local-" + uuid.uuid4().hex[:12],
         "released_at": args.released_at or datetime.now(timezone.utc).isoformat(),
     }

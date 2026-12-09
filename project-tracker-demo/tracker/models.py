@@ -36,6 +36,10 @@ class ImportProject(ProjectFields):
     id: ProjectId
 
 
+class ProjectEdit(ProjectFields):
+    revision: int | None = Field(default=None, ge=0)
+
+
 class Receipt(BaseModel):
     model_config = ConfigDict(extra="forbid")
     project_id: ProjectId
@@ -44,6 +48,7 @@ class Receipt(BaseModel):
     result: Literal["success", "failed"]
     pipeline_id: Text
     released_at: AwareDatetime
+    requirement_ids: list[ProjectId] = Field(default_factory=list, max_length=100)
 
     @field_validator("released_at")
     @classmethod
