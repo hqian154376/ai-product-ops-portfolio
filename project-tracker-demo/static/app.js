@@ -454,13 +454,16 @@
             if (b.dataset.change) {
                 const c = db.changes.find(x => x.id === b.dataset.change);
                 current = null;
-                openDrawer('交付变更申请', c.id, `<div class="meta"><div><span>关联需求</span><button class="text" data-req="${c.req}">${esc(rq(c.req).name)}</button></div><div><span>申请人</span><p>${esc(c.by)}</p></div><div><span>变更类型</span><p>${c.field==='ddl'?'调整硬性 DDL':'加入本期范围'}</p></div><div><span>确认人</span><p>${c.approver||'周经理'}</p></div><div><span>当前承诺</span><p>${rq(c.req).ddl}</p></div><div><span>申请值</span><p>${c.field==='ddl'?c.value:'加入本期'}</p></div></div><div class="section"><h3>原因与影响</h3><p class="small">${esc(c.reason)}</p></div><div class="section"><h3>处理状态</h3><p>${tag(c.status,'amber')}</p><p class="small muted" style="margin-top:12px">等待项目经理确认。批准前，原交付承诺保持不变。</p></div>`, tag(c.status, 'amber'));
+                const pending = c.status === '待确认';
+                const color = pending ? 'amber' : c.status === '已批准' ? 'green' : 'red';
+                const message = pending ? '等待项目经理确认。' : c.status === '已批准' ? '变更已生效，可在关联需求中核对当前承诺。' : '申请已驳回，原交付承诺继续有效。';
+                openDrawer('交付变更申请', c.id, `<div class="meta"><div><span>关联需求</span><button class="text" data-req="${c.req}">${esc(rq(c.req).name)}</button></div><div><span>申请人</span><p>${esc(c.by)}</p></div><div><span>变更类型</span><p>${c.field==='ddl'?'调整硬性 DDL':'加入本期范围'}</p></div><div><span>确认人</span><p>${c.approver||'周经理'}</p></div><div><span>当前承诺</span><p>${rq(c.req).ddl}</p></div><div><span>申请值</span><p>${c.field==='ddl'?c.value:'加入本期'}</p></div></div><div class="section"><h3>原因与影响</h3><p class="small">${esc(c.reason)}</p></div><div class="section"><h3>处理状态</h3><p>${tag(c.status,color)}</p><p class="small muted" style="margin-top:12px">${message}</p></div>`, tag(c.status, color));
                 return
             }
             if (b.dataset.release !== undefined) {
                 const r = db.releases[Number(b.dataset.release)];
                 current = null;
-                openDrawer('发布回执', pr(r.p).name, `<div class="meta"><div><span>正式版本</span><p>${esc(r.version)}</p></div><div><span>发布结果</span><p>${tag(r.result,r.result==='成功'?'green':'red')}</p></div><div><span>环境</span><p>${esc(r.environment)}</p></div><div><span>发布日期</span><p>${esc(r.date)}</p></div></div><div class="section"><h3>实际包含需求</h3>${r.reqs.map(id=>`<div class="item"><button class="text" data-req="${id}">${id} ${esc(rq(id).name)}</button></div>`).join('')}</div><div class="section"><h3>项目当前正式版本</h3><p>${esc(pr(r.p).version)}</p></div>`, tag(r.result, r.result === '成功' ? 'green' : 'red'));
+                openDrawer('发布回执', pr(r.p).name, `<div class="meta"><div><span>回执版本</span><p>${esc(r.version)}</p></div><div><span>发布结果</span><p>${tag(r.result,r.result==='成功'?'green':'red')}</p></div><div><span>环境</span><p>${esc(r.environment)}</p></div><div><span>发布日期</span><p>${esc(r.date)}</p></div></div><div class="section"><h3>实际包含需求</h3>${r.reqs.map(id=>`<div class="item"><button class="text" data-req="${id}">${id} ${esc(rq(id).name)}</button></div>`).join('')}</div><div class="section"><h3>项目当前正式版本</h3><p>${esc(pr(r.p).version)}</p></div>`, tag(r.result, r.result === '成功' ? 'green' : 'red'));
                 return
             }
             switch (b.dataset.do) {

@@ -67,4 +67,4 @@ uv run python run.py
 | `insights/strategy_agent.py` | 模型工具循环、读取记录、引用核验与报告生成 |
 | `insights/app.py`、`static/` | 本地 API、研究决策台、原始走查及两类报告历史 |
 
-运行 `uv run --offline python -m unittest discover -s tests`。测试使用虚构数据和模拟模型，覆盖来源冲突、重复导入、日期边界、新旧版本判断、快照、模型权限错误与无效引用。首次使用自己的模型时，可问“墨汀新版的哪些问题已复验，哪些说法还有矛盾？”，打开引用核对。作品集原有的双项目视频记录了此前走查版的 DeepSeek 和飞书演示；新研究台的本地流程见仓库首页。
+运行 `uv run --offline python -m unittest discover -s tests`。测试使用虚构数据和模拟模型，覆盖来源冲突、重复导入、日期边界、新旧版本判断、快照、模型权限错误与无效引用。首次使用自己的模型时，可问“墨汀新版的哪些问题已复验，哪些说法还有矛盾？”，打开引用核对。当前工作台的操作实录见[作品集首页](../README.md)。

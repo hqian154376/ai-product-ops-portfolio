@@ -1,6 +1,6 @@
 # AI 产品运营与项目管理作品集
 
-两个独立的本地 Web 项目，分别展示竞品研究中的产品取舍，以及研发交付中的版本核对。均为离职后根据过往项目场景重新实现，业务样例使用虚构数据；网页采集另使用真实公开官方文档。
+这两个 Web 作品分别演示如何用竞品证据判断产品优先级，以及如何在多项目交付中跟进需求、确认工期和核对发布版本。两者均为离职后基于实习场景的复刻，业务样例使用虚构数据。竞品研究也使用真实的官方公开文档。
 
 ## 竞品研究工作台
 
@@ -14,8 +14,14 @@
 
 [启动与操作指南](competitor-insights-demo/) · [工作台架构](competitor-insights-demo/WORKBENCH.md)
 
-## 项目台账：这次发布以后，哪个版本仍然有效？
+## 项目交付台账
 
-[项目管理台账与运行说明](project-tracker-demo/) · [项目进度与发布回执操作示例](project-tracker-demo/DEMO.md)
+节假日预约为什么卡住了？昨晚发布失败，用户现在用的是哪个版本？项目运营从同一个看板进入需求、任务和发布回执，可以把答案追到具体负责人和记录。
 
-新版“项目交付台账”提供九个工作页面：六个虚构项目下管理需求、任务、依赖、风险问题、多里程碑、变更与发布，自动汇总人员安排和状态报告。Web 支持进展跟进与申请；负责人确认记录从飞书协作表同步。失败发布保留最近成功的正式版本，关联需求可追溯。新增持久化队列、两端冲突提示与规则校验；新版八表已完成真实账号双向读写：6 个项目、11 项需求、18 项任务；20 项后端测试通过。[架构与实现](project-tracker-demo/ARCHITECTURE.md)
+[![项目交付台账实录预览，点击观看完整演示](media/project-tracker-preview.gif)](https://cdn.jsdelivr.net/gh/hqian154376/ai-product-ops-portfolio@main/media/project-tracker-demo.mp4)
+
+[▶ 播放完整实录 · 1 分 32 秒 · 中文讲解](https://cdn.jsdelivr.net/gh/hqian154376/ai-product-ops-portfolio@main/media/project-tracker-demo.mp4) · [下载 MP4](https://github.com/hqian154376/ai-product-ops-portfolio/raw/refs/heads/main/media/project-tracker-demo.mp4)
+
+**00:16** 看运营把最后一项联调任务勾为完成，提交业务验收。**00:36** 看飞书确认的变更如何体现在交付日期上。**00:56** 看发布接口先后回传成功和失败，最近尝试为 **1.4.1**，当前正式版本仍为 **1.4.0**。
+
+复刻使用 **6 个虚构项目、11 项需求、18 项任务**。运营在 Web 跟进，负责人在飞书协作，发布流水线通过 API 回写环境、版本、结果和关联需求。[启动与体验](project-tracker-demo/) · [跟着视频操作](project-tracker-demo/DEMO.md) · [架构与数据流](project-tracker-demo/ARCHITECTURE.md)

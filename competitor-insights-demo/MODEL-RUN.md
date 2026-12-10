@@ -6,7 +6,7 @@
 
 本轮 **7 次调用、4 类工具、11 份去重材料、13 条已读原文、12 条不同引用**：`read_feedback_trends` 两次、`list_changes` 一次、`find_evidence` 两次、`open_evidence` 两次。模型对“编辑入口已修复”的判断引用了 `INK@2026-10-10/edit` 与 `INK@2026-10-17/edit` 两条走查，将版本公告留作辅助证据。工具选取与读取量随问题变化，不是固定配额。
 
-[本轮导出的完整报告、引用与原文](reports/20261124-live-review.md) · [原始报告快照与计数 JSON](reports/20261124-live-review.json) · [本机演示实录](../media/research-live-demo.mp4)
+[本轮导出的完整报告、引用与原文](reports/20261124-live-review.md) · [原始报告快照与计数 JSON](reports/20261124-live-review.json)
 
 下面保留原离线回放对应的历史记录；其数字属于另一轮请求。
 
