@@ -114,7 +114,7 @@ class ResearchTests(unittest.TestCase):
 
     def test_targeted_version_report_separates_same_version_observation_changes(self):
         client = self.client()
-        first = (catalog.ROOT / "samples/verification-example.csv").read_text()
+        first = (catalog.ROOT / "samples/verification-example.csv").read_text(encoding="utf-8")
         second = first.replace("2026-10-10", "2026-10-11").replace("RILL-PNG-01", "RILL-PNG-02")
         before = second.splitlines()[1].split(",")
         before[-2:] = ["本次使用另一个测试画布，输出保留透明背景。", "pass"]
@@ -137,7 +137,7 @@ class ResearchTests(unittest.TestCase):
         self.assertNotIn("从 v2 到 v2", repeat["markdown"])
 
     def test_seven_step_compatibility(self):
-        original = (catalog.ROOT / "samples/verification-example.csv").read_text()
+        original = (catalog.ROOT / "samples/verification-example.csv").read_text(encoding="utf-8")
         for step in ("mask", "reference", "history", "export"):
             for verdict in ("pass", "fail", "unknown"):
                 content = original.replace(",export,", f",{step},").replace(",fail\n", f",{verdict}\n")

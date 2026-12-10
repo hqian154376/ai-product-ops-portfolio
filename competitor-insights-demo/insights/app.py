@@ -1,4 +1,5 @@
 import os
+import asyncio
 from contextlib import asynccontextmanager
 from datetime import date
 from pathlib import Path
@@ -14,7 +15,7 @@ from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from . import analysis, catalog, collection, materials, radar_api, research, strategy_agent
+from . import analysis, catalog, collection, materials, radar_api, research, strategy_agent, workbench
 
 
 class RequestReport(BaseModel):
@@ -50,14 +51,32 @@ def create_app(db_path=None, config=None, transport=None):
         materials.initialize(db_path)
         radar_api.initialize(db_path)
         collection.initialize(db_path)
+        workbench.initialize(db_path)
         with httpx.Client(transport=transport, follow_redirects=False) as client:
             app.state.model_client = client
-            yield
+            async def scheduler():
+                while True:
+                    await asyncio.sleep(60)
+                    try:
+                        await run_in_threadpool(workbench.check_due,db_path,config,client)
+                    except Exception:
+                        import logging
+                        logging.getLogger(__name__).exception('Research monitor check failed')
+            monitor_job=asyncio.create_task(scheduler())
+            try:
+                yield
+            finally:
+                monitor_job.cancel()
+                try:
+                    await monitor_job
+                except asyncio.CancelledError:
+                    pass
 
     app = FastAPI(title="竞品分析", lifespan=lifespan)
     app.include_router(materials.make_router(db_path))
     app.include_router(radar_api.make_router(db_path))
     app.include_router(collection.make_router(db_path))
+    app.include_router(workbench.make_router(db_path, config))
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1"])
 
     @app.middleware("http")
@@ -92,7 +111,11 @@ def create_app(db_path=None, config=None, transport=None):
 
     @app.get("/")
     def home():
-        return FileResponse(catalog.ROOT / "static/index.html")
+        return FileResponse(catalog.ROOT / "static/workbench.html",headers={'Cache-Control':'no-store'})
+
+    @app.get('/legacy')
+    def legacy_home():
+        return FileResponse(catalog.ROOT / 'static/index.html')
 
     @app.get("/api/status")
     def status():
