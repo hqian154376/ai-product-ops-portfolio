@@ -19,13 +19,13 @@ def main():
         sys.exit("请先在 .env 配置官方飞书 CLI 的 FEISHU_CLI_PATH。")
 
     def call(*args):
-        reply = subprocess.run([cli, *args], capture_output=True, timeout=45)
         try:
+            reply = subprocess.run([cli, *args], capture_output=True, timeout=45)
             value = json.loads(reply.stdout)
             if reply.returncode or value.get("ok") is False:
                 raise ValueError
             return value
-        except ValueError:
+        except (ValueError, OSError, subprocess.SubprocessError):
             sys.exit(
                 "飞书请求未完成。请检查 CLI 用户授权、应用权限和网络；本地建表进度已保留。"
             )
@@ -75,8 +75,11 @@ def main():
             "json",
         )
         data = reply["data"]
+        (local / "base-create-response.json").write_text(
+            json.dumps(reply, ensure_ascii=False), encoding="utf-8"
+        )
         # CLI versions may return the app envelope or its contents.
-        app = data.get("app", data)
+        app = data.get("base", data.get("app", data))
         config["base_token"] = app.get("app_token") or app.get("base_token")
         config["url"] = app.get("url") or ""
         first = data.get("table_id") or app.get("table_id")
@@ -87,6 +90,24 @@ def main():
                 "飞书已返回结果但未提供 Base 标识，请检查 CLI 输出结构；未改动已有表。"
             )
         save()
+    # Resume after a successful remote create even if the local checkpoint was interrupted.
+    tables = call(
+        "base",
+        "+table-list",
+        "--as",
+        "user",
+        "--base-token",
+        config["base_token"],
+        "--format",
+        "json",
+    )["data"]["tables"]
+    for kind, name in TABLE_NAMES.items():
+        matches = [t["id"] for t in tables if t["name"] == name]
+        if len(matches) > 1:
+            sys.exit("存在同名演示表，请先核对目标表；脚本不会自行删除。")
+        if matches:
+            config["tables"][kind] = matches[0]
+    save()
     for kind in SCHEMAS:
         if config["tables"].get(kind):
             continue
@@ -106,7 +127,7 @@ def main():
         )
         data = reply["data"]
         table = data.get("table", data)
-        config["tables"][kind] = table["table_id"]
+        config["tables"][kind] = table.get("table_id") or table["id"]
         save()
         print("已建立：" + TABLE_NAMES[kind])
     set_key(ROOT / ".env", "FEISHU_DELIVERY_CONFIG", str(path))
